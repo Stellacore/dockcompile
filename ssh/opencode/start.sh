@@ -7,7 +7,7 @@
 #
 
 docker run -d \
-	-p 2222:22 \
+	-p 2223:22 \
 	-v /tmpBuild:/tmpBuild/ \
 	-v /tmpLocal:/tmpLocal/ \
 	-v ${HOME}/aidata/:/aidata \
