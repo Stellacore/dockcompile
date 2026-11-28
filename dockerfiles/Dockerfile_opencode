@@ -128,6 +128,13 @@ RUN apt-get install -y \
 	libqt6multimediawidgets6 \
 	;
 
+# For LLMs/Agents
+RUN apt-get install -y \
+	zstd \
+	jq \
+	libwww-perl \
+	;
+
 
 # Cleanup install cache
 RUN apt-get clean
@@ -209,7 +216,10 @@ USER ${USER_NAME}
 
 RUN \
 	curl -fsSL https://opencode.ai/v2/install | bash \
+	&& \
+	curl -fsSL https://ollama.com/install.sh | sh \
 	;
+
 
 # return to root
 USER root
